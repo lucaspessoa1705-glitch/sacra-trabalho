@@ -1,0 +1,104 @@
+<!-- ==================== INÍCIO ==================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!-- ==================== CONFIGURAÇÕES (HEAD) ==================== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início | Serviços Sacra MG</title>
+  <link rel="stylesheet" href="pagina de uso.css">
+</head>
+
+<body>
+  <!-- ==================== CABEÇALHO ==================== -->
+  <header>
+    <div>
+      <button id="menu-button" type="button" aria-label="Abrir menu de opções">...</button>
+      <h1>Serviços Sacra MG</h1>
+      <p>No campo e na cidade</p>
+      <p>Localização: Sacramento, MG</p>
+    </div>
+
+    <!-- ==================== NAVEGAÇÃO ==================== -->
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="cadastro.html">Cadastro</a></li>
+        <li><a href="pagina-de-uso.html">Página de Uso</a></li>
+        <li><a href="finalizacao.html">Finalização</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main>
+    <!-- Busca -->
+    <section aria-labelledby="titulo-busca">
+      <h2 id="titulo-busca">De qual serviço você precisa?</h2>
+      <form role="search" action="/buscar" method="get">
+        <label for="campo-pesquisa">Pesquisar</label>
+        <input
+          type="search"
+          id="campo-pesquisa"
+          name="q"
+          placeholder="Buscar serviço ou profissional..."
+          required
+        >
+        <button type="submit">Buscar</button>
+      </form>
+    </section>
+
+    <!-- Categorias -->
+    <section aria-labelledby="titulo-categorias">
+      <h2 id="titulo-categorias">Exemplos de categorias</h2>
+
+      <article>
+        <h3>Rural</h3>
+        <ul>
+          <li>Capina e Roçada</li>
+          <li>Arar e Gradear</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Urbano</h3>
+        <ul>
+          <li>Limpeza e Reparos</li>
+          <li>Pintura e Elétrica</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Ação Principal -->
+    <section>
+      <button id="solicitar-servico-button" type="button">+ Solicitar um serviço</button>
+    </section>
+
+    <!-- Profissionais -->
+    <section aria-labelledby="titulo-profissionais">
+      <h2 id="titulo-profissionais">Profissionais da Região</h2>
+      <div id="lista-profissionais">
+        <!-- Os cards dos profissionais podem ser inseridos aqui ou via JS -->
+        <a
+          href="https://www.google.com/maps/place/Sacramento,+MG,+38190-000/@-19.8702282,-47.460676,14z/data=!3m1!4b1!4m15!1m8!3m7!1s0x94b075fcf779da77:0xa61e41b3842462f1!2sSacramento+-+MG,+38190-000!3b1!8m2!3d-19.8661382!4d-47.4409653!16zL20vMGg3bmdr!3m5!1s0x94ba9e1d1ceabcbb:0x59e4a2043f2b1b94!8m2!3d-19.8661381!4d-47.4409698!16s%2Fg%2F1ywtx32xg?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir localização de Sacramento, MG no Google Maps"
+          class="link-mapa-imagem"
+        >
+          <button type="mapa"> Clicar no Mapa </button>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer>
+    <p> 2027 Serviços Sacra MG. Todos os direitos reservados</p>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
