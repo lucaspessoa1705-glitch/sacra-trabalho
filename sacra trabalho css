@@ -1,0 +1,294 @@
+/* ==================== VARIÁVEIS E RESET ==================== */
+:root {
+  --cor-primaria: #2e7d32;       /* Verde (remete ao campo/rural) */
+  --cor-primaria-escura: #1b5e20;
+  --cor-secundaria: #f59e0b;     /* Laranja/Âmbar para destaque */
+  --cor-fundo: #f4f6f8;
+  --cor-branco: #ffffff;
+  --cor-texto: #1f2937;
+  --cor-texto-suave: #6b7280;
+  --cor-borda: #d1d5db;
+  --sombra-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --raio-borda: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==================== CABEÇALHO E NAVEGAÇÃO ==================== */
+header {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+header > div {
+  max-width: 960px;
+  margin: 0 auto 1rem auto;
+  position: relative;
+}
+
+#menu-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: var(--cor-branco);
+  font-size: 1.25rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--raio-borda);
+  cursor: pointer;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+header p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+/* Quadrado em tom de verde diferente (mais escuro/destacado que o header) */
+nav a {
+  display: inline-block;
+  color: var(--cor-branco);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--raio-borda);
+  font-size: 0.95rem;
+  background-color: #256628; /* Verde diferente do fundo #2e7d32 */
+  transition: background-color 0.2s;
+}
+/* Navegação */
+nav {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem; /* Espaço entre o botão e a linha */
+}
+
+/* Cria a linha vertical separando cada item */
+nav li:not(:last-child) {
+  padding-right: 0.75rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background-color: var(--cor-primaria-escura); /* #1b5e20 - ainda mais escuro no ativo/hover */
+  font-weight: bold;
+}
+
+/* ==================== CONTEÚDO PRINCIPAL ==================== */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+section {
+  background-color: var(--cor-branco);
+  padding: 1.5rem;
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-card);
+}
+
+section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--cor-primaria-escura);
+}
+
+/* ==================== BUSCA ==================== */
+form[role="search"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+form[role="search"] label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+#campo-pesquisa {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  font-size: 1rem;
+}
+
+#campo-pesquisa:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+}
+
+form[role="search"] button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  border: none;
+  border-radius: var(--raio-borda);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+form[role="search"] button:hover {
+  background-color: var(--cor-primaria-escura);
+}
+
+/* ==================== CATEGORIAS ==================== */
+section[aria-labelledby="titulo-categorias"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+#titulo-categorias {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+article {
+  background-color: var(--cor-fundo);
+  padding: 1rem;
+  border-radius: var(--raio-borda);
+  border-left: 4px solid var(--cor-primaria);
+}
+
+article h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--cor-texto);
+}
+
+article ul {
+  list-style: none;
+  color: var(--cor-texto-suave);
+}
+
+article li {
+  padding: 0.2rem 0;
+}
+
+/* ==================== BOTÃO PRINCIPAL ==================== */
+#solicitar-servico-button {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--cor-secundaria);
+  color: #111827;
+  border: none;
+  border-radius: var(--raio-borda);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+#solicitar-servico-button:hover {
+  filter: brightness(0.95);
+}
+
+/* ==================== PROFISSIONAIS ==================== */
+#lista-profissionais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Classe pronta para quando você adicionar cards via HTML ou JS */
+.card-profissional {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 1rem;
+  background-color: var(--cor-fundo);
+}
+
+/* ==================== IMAGEM CLICÁVEL DO GOOGLE MAPS ==================== */
+.link-mapa-imagem {
+  display: inline-block;
+  border-radius: var(--raio-borda);
+  overflow: hidden;
+  box-shadow: var(--sombra-card);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.link-mapa-imagem img {
+  display: block;
+  width: 90%;
+  max-width: 250px; /* Ajuste o tamanho como preferir */
+  height: auto;
+}
+
+.link-mapa-imagem:hover {
+  transform: scale(1.02);
+  opacity: 0.92;
+}
+button[type="mapa"] {
+  display:block;
+  width: 100%;
+  padding: 0.5rem;
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  border: none;
+  border-radius: var(--raio-borda);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:  background-color 0.2s;
+}
+/* ==================== RODAPÉ ==================== */
+footer {
+  background-color: #2e7d32;
+  color: var(--cor-branco);
+  text-align: center;
+  padding: 1rem;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  form[role="search"] button {
+    width: 100%;
+  }
+}
